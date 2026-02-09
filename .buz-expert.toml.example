@@ -1,0 +1,27 @@
+[llm]
+provider = "anthropic"
+default_model = "claude-opus-4-6"
+
+# Future per-task overrides (uncomment when needed):
+# [llm.overrides]
+# router = "claude-haiku-4-5"
+# reviewer = "claude-opus-4-6"
+# classifier = "claude-sonnet-4-5"
+# preprocessor = "claude-haiku-4-5"
+
+[knowledge_store]
+backend = "chromadb"
+chromadb_persist_dir = ".buz-expert-data"
+
+[ingestion]
+knowledge_base_dir = "knowledge_base"
+embedding_model = "all-MiniLM-L6-v2"
+max_chunk_tokens = 1000
+min_chunk_chars = 50
+context_token_budget = 5000
+
+[review]
+score_threshold = 0.3
+top_k = 5
+faithfulness_threshold = 0.90
+faithfulness_warning_threshold = 0.70
